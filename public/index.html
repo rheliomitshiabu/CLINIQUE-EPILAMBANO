@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinique Epilambano — Arthemys Tech Smart</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 20px 28px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    header p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .kpi { background: #f8fafc; border-left: 4px solid #0284c7; padding: 14px; border-radius: 6px; }
+    .kpi strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏥 CLINIQUE EPILAMBANO</h1>
+    <p>Système de gestion hospitalière • Propulsé par Arthemys Tech Smart</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Tableau de bord — Clinique Epilambano</h2>
+      <div class="grid">
+        <div class="kpi"><span>Patients</span><strong id="count-patients">0</strong></div>
+        <div class="kpi"><span>Consultations</span><strong id="count-consultations">0</strong></div>
+        <div class="kpi"><span>Pharmacie</span><strong id="count-medicaments">0</strong></div>
+        <div class="kpi"><span>Caisse</span><strong id="count-factures">0</strong></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(d => console.log('Statut serveur :', d))
+      .catch(() => {});
+  </script>
+</body>
+</html>
