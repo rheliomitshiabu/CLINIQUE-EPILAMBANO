@@ -3,40 +3,295 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clinique Epilambano — Arthemys Tech Smart</title>
+  <title>CLINIQUE EPILAMBANO — Système de gestion</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
-    header { background: #0f172a; color: #fff; padding: 20px 28px; }
-    header h1 { margin: 0; font-size: 1.4rem; }
-    header p { margin: 4px 0 0; color: #cbd5e1; font-size: 0.9rem; }
-    main { max-width: 1000px; margin: 24px auto; padding: 0 20px; }
-    .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .kpi { background: #f8fafc; border-left: 4px solid #0284c7; padding: 14px; border-radius: 6px; }
-    .kpi strong { display: block; font-size: 1.4rem; margin-top: 4px; }
+    :root {
+      --bg-page: #f3f6fa;
+      --bg-card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe3ee;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 1. Mention du haut */
+    .top-powered {
+      text-align: center;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .top-powered strong {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* 2. Bloc central Clinique + icône de même taille + localisation en bas */
+    .hero-clinic {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .clinic-brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .clinic-title {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--primary-dark);
+      line-height: 1.05;
+    }
+
+    .clinic-icon-box {
+      width: clamp(2.3rem, 5.2vw, 3.8rem);
+      height: clamp(2.3rem, 5.2vw, 3.8rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e6f0fa;
+      color: var(--primary);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .clinic-icon-box svg {
+      width: 72%;
+      height: 72%;
+    }
+
+    .clinic-location {
+      margin-top: 14px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* 3. Tableau de bord seul */
+    .dashboard-section {
+      margin-bottom: 32px;
+    }
+
+    .dashboard-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .dashboard-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .dashboard-badge {
+      background: #e6f4f1;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .dashboard-summary {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* 4. En bas : catégories et départements */
+    .categories-section {
+      margin-top: 16px;
+    }
+
+    .categories-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .dept-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dept-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 28px rgba(15, 76, 129, 0.1);
+    }
+
+    .dept-card.active {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .dept-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+    }
+
+    .dept-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>🏥 CLINIQUE EPILAMBANO</h1>
-    <p>Système de gestion hospitalière • Propulsé par Arthemys Tech Smart</p>
-  </header>
-  <main>
-    <div class="card">
-      <h2>Tableau de bord — Clinique Epilambano</h2>
-      <div class="grid">
-        <div class="kpi"><span>Patients</span><strong id="count-patients">0</strong></div>
-        <div class="kpi"><span>Consultations</span><strong id="count-consultations">0</strong></div>
-        <div class="kpi"><span>Pharmacie</span><strong id="count-medicaments">0</strong></div>
-        <div class="kpi"><span>Caisse</span><strong id="count-factures">0</strong></div>
+  <main class="container">
+    <!-- En haut -->
+    <header class="top-powered">
+      Système de gestion propulsé par <strong>Arthemys Zack Group</strong>
+    </header>
+
+    <!-- Centre : CLINIQUE EPILAMBANO + icône de même taille + localisation en bas -->
+    <section class="hero-clinic" aria-label="Présentation de la clinique">
+      <div class="clinic-brand-row">
+        <h1 class="clinic-title">CLINIQUE EPILAMBANO</h1>
+        <span class="clinic-icon-box" aria-hidden="true">
+          <!-- Icône clinique / hôpital avec croix médicale -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18" />
+            <path d="M5 21V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14" />
+            <path d="M9 21v-4a3 3 0 0 1 6 0v4" />
+            <path d="M12 8v6" />
+            <path d="M9 11h6" />
+          </svg>
+        </span>
       </div>
-    </div>
+      <p class="clinic-location">République Démocratique du Congo, ville de Kolwezi</p>
+    </section>
+
+    <!-- Tableau de bord seul -->
+    <section class="dashboard-section" aria-label="Tableau de bord">
+      <div class="dashboard-card">
+        <div class="dashboard-header">
+          <h2 class="dashboard-title" id="dashboardTitle">Tableau de bord</h2>
+          <span class="dashboard-badge" id="dashboardActiveTag">Vue générale</span>
+        </div>
+        <p class="dashboard-summary" id="dashboardDescription">
+          Espace central de pilotage de la Clinique Epilambano. Sélectionnez une catégorie ou un département ci-dessous pour consulter sa section dédiée.
+        </p>
+      </div>
+    </section>
+
+    <!-- En bas : Catégories et départements -->
+    <section class="categories-section" aria-label="Catégories et départements">
+      <h2 class="categories-heading">Catégories et départements</h2>
+      <div class="categories-grid" id="departmentsGrid">
+        <div class="dept-card" data-dept="ABONNEMENTS PREMIUMS" data-desc="Gestion des abonnements premiums et avantages dédiés des patients.">
+          <span class="dept-name">ABONNEMENTS PREMIUMS</span>
+          <span class="dept-sub">Formules et suivi premium</span>
+        </div>
+
+        <div class="dept-card" data-dept="ABONNEMENTS FORFAITAIRES" data-desc="Gestion des abonnements forfaitaires et forfaits de prise en charge.">
+          <span class="dept-name">ABONNEMENTS FORFAITAIRES</span>
+          <span class="dept-sub">Forfaits et renouvellements</span>
+        </div>
+
+        <div class="dept-card" data-dept="PHARMACIE" data-desc="Gestion du stock pharmaceutique, délivrance et suivi des médicaments.">
+          <span class="dept-name">PHARMACIE</span>
+          <span class="dept-sub">Stock et ordonnances</span>
+        </div>
+
+        <div class="dept-card" data-dept="LABORATOIRE" data-desc="Gestion des examens biologiques, analyses et résultats de laboratoire.">
+          <span class="dept-name">LABORATOIRE</span>
+          <span class="dept-sub">Analyses et bilans</span>
+        </div>
+
+        <div class="dept-card" data-dept="PÉDIATRIE" data-desc="Suivi médical, consultations et soins pédiatriques des enfants.">
+          <span class="dept-name">PÉDIATRIE</span>
+          <span class="dept-sub">Consultations et soins infantiles</span>
+        </div>
+      </div>
+    </section>
   </main>
+
   <script>
-    fetch('/api/status')
-      .then(r => r.json())
-      .then(d => console.log('Statut serveur :', d))
-      .catch(() => {});
+    const cards = document.querySelectorAll(".dept-card");
+    const dashboardTitle = document.getElementById("dashboardTitle");
+    const dashboardActiveTag = document.getElementById("dashboardActiveTag");
+    const dashboardDescription = document.getElementById("dashboardDescription");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        cards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+
+        const deptName = card.getAttribute("data-dept");
+        const deptDesc = card.getAttribute("data-desc");
+
+        dashboardTitle.textContent = `Tableau de bord — ${deptName}`;
+        dashboardActiveTag.textContent = deptName;
+        dashboardDescription.textContent = deptDesc;
+      });
+    });
   </script>
 </body>
 </html>
